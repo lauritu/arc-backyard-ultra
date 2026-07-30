@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="fi" data-lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loma Oravi — Saimaa Lakeside</title>
+<meta name="description" content="Rantamökki Oravissa, Saimaan sydämessä, Linnansaaren kansallispuiston porteilla. Oma ranta, sauna ja vene.">
+<meta name="theme-color" content="#0d2b33">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Loma Oravi — Saimaa Lakeside">
+<meta property="og:description" content="Rantamökki Oravissa, Saimaan sydämessä, Linnansaaren kansallispuiston porteilla.">
+<!-- TODO: lisää og:image ja og:url kun domain ja kuvat ovat valmiina -->
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d2b33'/%3E%3Ccircle cx='16' cy='11' r='5' fill='%23c8763c'/%3E%3Cpath d='M0 20h32M0 24h32M0 28h32' stroke='%236fb3c4' stroke-width='2'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink:        #12201f;
+    --ink-soft:   #3d4f4c;
+    --muted:      #6f817d;
+    --line:       #ddd7ca;
+    --paper:      #fbf9f4;
+    --paper-2:    #f2eee4;
+    --water:      #1c5566;
+    --water-deep: #0d2b33;
+    --pine:       #2f5d50;
+    --sun:        #c8763c;
+    --radius:     4px;
+    --maxw:       1080px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:      #ece7dc;
+      --ink-soft: #bdc7c3;
+      --muted:    #8b9a96;
+      --line:     #2a3a38;
+      --paper:    #0e1817;
+      --paper-2:  #162322;
+      --water:    #6fb3c4;
+      --sun:      #e09a63;
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Kielivalinta: piilottaa toisen kielen puhtaasti CSS:llä, ei JS-riippuvuutta sisällössä */
+  html[data-lang="fi"] [data-l="en"] { display: none !important; }
+  html[data-lang="en"] [data-l="fi"] { display: none !important; }
+
+  /* Täydennettävä sisältö. Poista luokka kun oikea tieto on paikallaan. */
+  .ph {
+    background: rgba(200, 118, 60, 0.16);
+    background: color-mix(in srgb, var(--sun) 16%, transparent);
+    border-bottom: 1px dashed var(--sun);
+    padding: 0 3px;
+    border-radius: 2px;
+  }
+
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; line-height: 1.15; }
+
+  a { color: inherit; }
+
+  .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--paper);
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; gap: 24px;
+  }
+  .brand {
+    font-family: 'Fraunces', serif; font-size: 17px; letter-spacing: 0.02em;
+    text-decoration: none; white-space: nowrap;
+  }
+  .brand span { color: var(--water); }
+  .nav-links { display: flex; gap: 22px; margin-left: auto; }
+  .nav-links a {
+    font-size: 13px; text-decoration: none; color: var(--ink-soft);
+    letter-spacing: 0.02em; padding-bottom: 2px; border-bottom: 1px solid transparent;
+  }
+  .nav-links a:hover { color: var(--ink); border-bottom-color: var(--water); }
+
+  .lang { display: flex; gap: 2px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .lang button {
+    font: inherit; font-size: 11px; letter-spacing: 0.1em; font-weight: 500;
+    background: none; border: 0; color: var(--muted);
+    padding: 5px 9px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--water); color: #fff; }
+
+  @media (max-width: 800px) { .nav-links { display: none; } .lang { margin-left: auto; } }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    min-height: 78vh;
+    display: flex; align-items: flex-end;
+    color: #f4f1ea;
+    background:
+      radial-gradient(120% 80% at 70% 8%,  #e8b57a 0%,  rgba(232,181,122,0) 46%),
+      linear-gradient(180deg, #2b6274 0%, #17454f 38%, #0d2b33 72%, #081d23 100%);
+    overflow: hidden;
+  }
+  /* vesilinjan heijastus */
+  .hero::after {
+    content: ''; position: absolute; inset: auto 0 0 0; height: 42%;
+    background:
+      repeating-linear-gradient(180deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 7px),
+      linear-gradient(180deg, rgba(200,118,60,0.22), transparent 60%);
+    pointer-events: none;
+  }
+  /* metsäsiluetti */
+  .hero::before {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 40%; height: 90px;
+    background: #071a1f;
+    clip-path: polygon(0 100%,0 62%,3% 40%,5% 62%,8% 30%,11% 60%,14% 45%,17% 66%,21% 28%,24% 60%,27% 48%,31% 68%,35% 36%,38% 62%,42% 44%,46% 66%,50% 26%,54% 60%,57% 46%,61% 64%,65% 34%,69% 62%,72% 48%,76% 66%,80% 32%,84% 60%,87% 44%,91% 64%,95% 38%,98% 62%,100% 50%,100% 100%);
+    opacity: 0.9;
+  }
+  .hero-inner { position: relative; z-index: 2; width: 100%; padding: 96px 0 44px; }
+  .hero .label { color: rgba(244,241,234,0.72); }
+  .hero h1 {
+    font-size: clamp(44px, 8vw, 88px);
+    font-weight: 300;
+    margin: 14px 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .hero .sub {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(18px, 2.6vw, 26px);
+    color: rgba(244,241,234,0.85);
+    font-style: italic;
+  }
+  .hero-facts {
+    display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 40px;
+    padding-top: 26px; border-top: 1px solid rgba(244,241,234,0.2);
+  }
+  .hero-facts div { display: flex; flex-direction: column; gap: 2px; }
+  .hero-facts .k { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(244,241,234,0.6); }
+  .hero-facts .v { font-size: 15px; font-weight: 400; }
+
+  /* ---------- SECTION ---------- */
+  .section { padding: 84px 0; border-bottom: 1px solid var(--line); }
+  .section.alt { background: var(--paper-2); }
+  .section-head { margin-bottom: 40px; max-width: 620px; }
+  .section-head h2 { font-size: clamp(28px, 4vw, 40px); margin: 10px 0 16px; }
+  .section-head p { color: var(--ink-soft); }
+  .num { font-family: 'Fraunces', serif; color: var(--water); font-size: 13px; letter-spacing: 0.1em; }
+
+  .lede { font-size: 18px; color: var(--ink-soft); max-width: 62ch; }
+  .lede + .lede { margin-top: 18px; }
+
+  /* ---------- FEATURE GRID ---------- */
+  /* Viivat piirretään box-shadowilla, ei taustavärillä: näin vajaaksi jäävä
+     viimeinen rivi ei jätä ruudukkoon tyhjiä värillisiä soluja. */
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; margin: 45px 1px 0; }
+  .cell { padding: 26px 24px; box-shadow: 0 0 0 1px var(--line); }
+  .cell h3 { font-size: 19px; margin-bottom: 8px; }
+  .cell p { font-size: 14.5px; color: var(--ink-soft); }
+
+  /* ---------- AMENITIES ---------- */
+  .amenities { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 36px 40px; }
+  .amenities h3 {
+    font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase;
+    font-family: 'Inter', sans-serif; font-weight: 600; color: var(--water);
+    padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
+  }
+  .amenities ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .amenities li { font-size: 14.5px; color: var(--ink-soft); padding-left: 18px; position: relative; }
+  .amenities li::before { content: '—'; position: absolute; left: 0; color: var(--water); }
+
+  /* ---------- GALLERY ---------- */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .shot {
+    aspect-ratio: 4 / 3; border-radius: var(--radius); border: 1px dashed var(--line);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 16px; position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #2b6274, #0d2b33);
+    color: rgba(244,241,234,0.9);
+  }
+  .shot:nth-child(3n+2) { background: linear-gradient(160deg, #3c6a55, #14302b); }
+  .shot:nth-child(3n+3) { background: linear-gradient(160deg, #8a6a4a, #33241a); }
+  .shot .tag { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.65; }
+  .shot .cap { font-family: 'Fraunces', serif; font-size: 17px; margin-top: 4px; }
+  .shot.wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+  @media (max-width: 620px) { .shot.wide { grid-column: span 1; aspect-ratio: 4 / 3; } }
+
+  /* ---------- PRICES ---------- */
+  .rates { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .rates th, .rates td { text-align: left; padding: 15px 14px; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .rates th { font-weight: 600; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .rates td:last-child, .rates th:last-child { text-align: right; }
+  .rates .season { font-family: 'Fraunces', serif; font-size: 17px; color: var(--ink); }
+  @media (max-width: 620px) {
+    .rates thead { display: none; }
+    .rates tr { display: block; border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .rates td { display: flex; justify-content: space-between; border: 0; padding: 5px 0; gap: 20px; }
+    .rates td::before { content: attr(data-th); color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+    .rates td:last-child { text-align: right; }
+  }
+  .note { font-size: 13.5px; color: var(--muted); margin-top: 22px; }
+
+  /* ---------- FORM ---------- */
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 660px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .field input, .field textarea, .field select {
+    font: inherit; font-size: 15px; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 11px 12px; width: 100%;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--water); outline-offset: -1px; border-color: transparent; }
+  .field textarea { resize: vertical; min-height: 110px; }
+  .btn {
+    font: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0.04em;
+    background: var(--water); color: #fff; border: 0; border-radius: var(--radius);
+    padding: 13px 26px; cursor: pointer; justify-self: start;
+  }
+  .btn:hover { background: var(--water-deep); }
+  @media (prefers-color-scheme: dark) { .btn { color: #08191d; } }
+  @media (max-width: 620px) { .form { grid-template-columns: 1fr; } }
+
+  /* ---------- FAQ ---------- */
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    cursor: pointer; padding: 18px 0; list-style: none;
+    font-family: 'Fraunces', serif; font-size: 18px;
+    display: flex; justify-content: space-between; gap: 20px; align-items: center;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; color: var(--water); font-size: 22px; flex-shrink: 0; }
+  .faq details[open] summary::after { content: '–'; }
+  .faq .answer { padding: 0 0 20px; color: var(--ink-soft); font-size: 15px; max-width: 68ch; }
+
+  /* ---------- FOOTER ---------- */
+  .footer { padding: 56px 0 44px; font-size: 14px; color: var(--ink-soft); }
+  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+  .footer a { color: var(--water); }
+  .footer .fine { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Loma Oravi <span>· Saimaa Lakeside</span></a>
+    <div class="nav-links">
+      <a href="#kohde"><span data-l="fi">Kohde</span><span data-l="en">The cottage</span></a>
+      <a href="#tilat"><span data-l="fi">Varustelu</span><span data-l="en">Amenities</span></a>
+      <a href="#galleria"><span data-l="fi">Galleria</span><span data-l="en">Gallery</span></a>
+      <a href="#hinnat"><span data-l="fi">Hinnat</span><span data-l="en">Rates</span></a>
+      <a href="#ymparisto"><span data-l="fi">Ympäristö</span><span data-l="en">Area</span></a>
+      <a href="#varaus"><span data-l="fi">Varaus</span><span data-l="en">Booking</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Kieli / Language">
+      <button type="button" data-set-lang="fi" aria-pressed="true">FI</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="container hero-inner">
+    <div class="label">
+      <span data-l="fi">Oravi · Savonlinna · Saimaa</span>
+      <span data-l="en">Oravi · Savonlinna · Lake Saimaa</span>
+    </div>
+    <h1>Loma Oravi</h1>
+    <p class="sub">
+      <span data-l="fi">Oma ranta Saimaan sydämessä, Linnansaaren kansallispuiston porteilla.</span>
+      <span data-l="en">Your own shoreline in the heart of Lake Saimaa, at the gate of Linnansaari National Park.</span>
+    </p>
+
+    <div class="hero-facts">
+      <div>
+        <span class="k"><span data-l="fi">Henkilöä</span><span data-l="en">Sleeps</span></span>
+        <span class="v"><span class="ph">6–8</span></span>
+      </div>
+      <div>
+        <span class="k"><span data-l="fi">Makuuhuoneet</span><span data-l="en">Bedrooms</span></span>
+        <span class="v"><span class="ph">3</span></span>
+      </div>
+      <div>
+        <span class="k"><span data-l="fi">Sauna</span><span data-l="en">Sauna</span></span>
+        <span class="v"><span data-l="fi">Rantasauna</span><span data-l="en">Lakeside</span></span>
+      </div>
+      <div>
+        <span class="k"><span data-l="fi">Rantaviivaa</span><span data-l="en">Shoreline</span></span>
+        <span class="v"><span class="ph">n. 60 m</span></span>
+      </div>
+      <div>
+        <span class="k"><span data-l="fi">Savonlinnaan</span><span data-l="en">To Savonlinna</span></span>
+        <span class="v"><span class="ph">n. 50 km</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 01 KOHDE ============ -->
+<section class="section" id="kohde">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2><span data-l="fi">Kohde</span><span data-l="en">The cottage</span></h2>
+    </div>
+
+    <p class="lede">
+      <span data-l="fi">Loma Oravi on <span class="ph">ympärivuotinen rantamökki</span> Oravin kylässä Savonlinnassa. Mökki seisoo omalla tontillaan järven rannassa, ja lähimmät naapurit jäävät puuston taakse. Terassilta avautuu näkymä <span class="ph">Haukivedelle</span>, ja laiturilta pääsee suoraan veteen.</span>
+      <span data-l="en">Loma Oravi is a <span class="ph">year-round lakeside cottage</span> in the village of Oravi, Savonlinna. It sits on its own plot at the water's edge, with the nearest neighbours screened by forest. The terrace looks out over <span class="ph">Haukivesi</span>, and the pier takes you straight into the water.</span>
+    </p>
+
+    <p class="lede">
+      <span data-l="fi">Oravi on Saimaan saaristoreitin solmukohta: kylästä lähdetään Linnansaaren kansallispuistoon, ja saimaannorppa liikkuu samoilla vesillä. Kesällä täältä meloo ja veneilee päiväkausia, talvella jää kantaa hiihtäjän ja retkiluistelijan.</span>
+      <span data-l="en">Oravi is a hub of the Saimaa archipelago: the village is the departure point for Linnansaari National Park, and the Saimaa ringed seal shares these waters. In summer you can paddle and boat for days on end; in winter the ice carries skiers and tour skaters.</span>
+    </p>
+
+    <div class="grid-3">
+      <div class="cell">
+        <h3><span data-l="fi">Oma ranta</span><span data-l="en">Private shore</span></h3>
+        <p>
+          <span data-l="fi">Hiekkapohjainen ranta, laituri ja <span class="ph">soutuvene</span>. Vesi syvenee loivasti, joten uiminen käy myös lapsilta.</span>
+          <span data-l="en">Sandy-bottomed shore, a pier and a <span class="ph">rowing boat</span>. The water deepens gently, so it suits children too.</span>
+        </p>
+      </div>
+      <div class="cell">
+        <h3><span data-l="fi">Puulämmitteinen sauna</span><span data-l="en">Wood-heated sauna</span></h3>
+        <p>
+          <span data-l="fi">Erillinen rantasauna pukuhuoneineen. Löylyn jälkeen suoraan järveen — myös avannosta talvella.</span>
+          <span data-l="en">A separate lakeside sauna with a changing room. Straight into the lake afterwards — through the ice hole in winter.</span>
+        </p>
+      </div>
+      <div class="cell">
+        <h3><span data-l="fi">Ympärivuotinen</span><span data-l="en">All seasons</span></h3>
+        <p>
+          <span data-l="fi">Lämmitys ja eristys <span class="ph">talviasuttavat</span>, tie aurataan. Ruska ja kaamos ovat täällä oma lomansa.</span>
+          <span data-l="en">Heating and insulation are <span class="ph">winter-ready</span> and the road is ploughed. Autumn colours and the dark season are a holiday of their own.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 TILAT & VARUSTELU ============ -->
+<section class="section alt" id="tilat">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2><span data-l="fi">Tilat ja varustelu</span><span data-l="en">Space and amenities</span></h2>
+      <p>
+        <span data-l="fi">Tarkista listat ja poista se mitä mökissä ei ole — vieras lukee tämän kuin sopimuksen.</span>
+        <span data-l="en">Check these lists and remove anything the cottage does not have — guests read this as a contract.</span>
+      </p>
+    </div>
+
+    <div class="amenities">
+      <div>
+        <h3><span data-l="fi">Makuutilat</span><span data-l="en">Sleeping</span></h3>
+        <ul>
+          <li><span class="ph"><span data-l="fi">2 makuuhuonetta, parisängyt</span><span data-l="en">2 bedrooms, double beds</span></span></li>
+          <li><span class="ph"><span data-l="fi">Parvi, 2 vuodetta</span><span data-l="en">Loft, 2 beds</span></span></li>
+          <li><span class="ph"><span data-l="fi">Vuodesohva olohuoneessa</span><span data-l="en">Sofa bed in the living room</span></span></li>
+          <li><span data-l="fi">Liinavaatteet ja pyyhkeet lisämaksusta</span><span data-l="en">Linen and towels for an extra fee</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-l="fi">Keittiö</span><span data-l="en">Kitchen</span></h3>
+        <ul>
+          <li><span data-l="fi">Liesi, uuni ja jääkaappi-pakastin</span><span data-l="en">Hob, oven and fridge-freezer</span></li>
+          <li><span data-l="fi">Astianpesukone</span><span data-l="en">Dishwasher</span></li>
+          <li><span data-l="fi">Kahvinkeitin, vedenkeitin, mikro</span><span data-l="en">Coffee maker, kettle, microwave</span></li>
+          <li><span data-l="fi">Astiat ja ruokailuvälineet <span class="ph">8 hengelle</span></span><span data-l="en">Dishes and cutlery for <span class="ph">8</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-l="fi">Peseytyminen</span><span data-l="en">Washing</span></h3>
+        <ul>
+          <li><span data-l="fi">Puulämmitteinen rantasauna</span><span data-l="en">Wood-heated lakeside sauna</span></li>
+          <li><span class="ph"><span data-l="fi">Suihku ja WC mökissä</span><span data-l="en">Shower and WC in the cottage</span></span></li>
+          <li><span class="ph"><span data-l="fi">Pyykinpesukone</span><span data-l="en">Washing machine</span></span></li>
+          <li><span data-l="fi">Lämmin käyttövesi</span><span data-l="en">Hot running water</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-l="fi">Ranta ja piha</span><span data-l="en">Shore and yard</span></h3>
+        <ul>
+          <li><span data-l="fi">Laituri ja <span class="ph">soutuvene</span></span><span data-l="en">Pier and <span class="ph">rowing boat</span></span></li>
+          <li><span data-l="fi">Grilli ja nuotiopaikka</span><span data-l="en">Grill and campfire site</span></li>
+          <li><span data-l="fi">Terassi ja ulkokalusteet</span><span data-l="en">Terrace and outdoor furniture</span></li>
+          <li><span class="ph"><span data-l="fi">Perämoottori vuokrattavissa</span><span data-l="en">Outboard motor available to rent</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-l="fi">Yleistä</span><span data-l="en">General</span></h3>
+        <ul>
+          <li><span class="ph"><span data-l="fi">Langaton netti</span><span data-l="en">Wi-Fi</span></span></li>
+          <li><span data-l="fi">Sähkölämmitys ja takka</span><span data-l="en">Electric heating and a fireplace</span></li>
+          <li><span data-l="fi">Pysäköinti tontilla</span><span data-l="en">Parking on the plot</span></li>
+          <li><span data-l="fi">Polttopuut sisältyvät hintaan</span><span data-l="en">Firewood included</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-l="fi">Hyvä tietää</span><span data-l="en">Good to know</span></h3>
+        <ul>
+          <li><span class="ph"><span data-l="fi">Lemmikit sallittu / ei sallittu</span><span data-l="en">Pets allowed / not allowed</span></span></li>
+          <li><span data-l="fi">Tupakointi vain ulkona</span><span data-l="en">Smoking outdoors only</span></li>
+          <li><span class="ph"><span data-l="fi">Ei esteetöntä kulkua</span><span data-l="en">Not step-free</span></span></li>
+          <li><span data-l="fi">Loppusiivous <span class="ph">sisältyy / erikseen</span></span><span data-l="en">Final cleaning <span class="ph">included / separate</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 GALLERIA ============ -->
+<section class="section" id="galleria">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2><span data-l="fi">Galleria</span><span data-l="en">Gallery</span></h2>
+      <p>
+        <span data-l="fi">Alla oleva ruudukko toimii kuvauslistana. Korvaa jokainen ruutu &lt;img&gt;-elementillä kun kuvat ovat valmiit.</span>
+        <span data-l="en">The grid below doubles as a shot list. Replace each tile with an &lt;img&gt; once the photos are ready.</span>
+      </p>
+    </div>
+
+    <div class="gallery">
+      <div class="shot wide">
+        <span class="tag"><span data-l="fi">Kuva 01</span><span data-l="en">Shot 01</span></span>
+        <span class="cap"><span data-l="fi">Mökki järveltä päin, iltavalossa</span><span data-l="en">The cottage from the water, evening light</span></span>
+      </div>
+      <div class="shot">
+        <span class="tag"><span data-l="fi">Kuva 02</span><span data-l="en">Shot 02</span></span>
+        <span class="cap"><span data-l="fi">Terassi ja näkymä</span><span data-l="en">Terrace and the view</span></span>
+      </div>
+      <div class="shot">
+        <span class="tag"><span data-l="fi">Kuva 03</span><span data-l="en">Shot 03</span></span>
+        <span class="cap"><span data-l="fi">Olohuone ja takka</span><span data-l="en">Living room and fireplace</span></span>
+      </div>
+      <div class="shot">
+        <span class="tag"><span data-l="fi">Kuva 04</span><span data-l="en">Shot 04</span></span>
+        <span class="cap"><span data-l="fi">Keittiö</span><span data-l="en">Kitchen</span></span>
+      </div>
+      <div class="shot">
+        <span class="tag"><span data-l="fi">Kuva 05</span><span data-l="en">Shot 05</span></span>
+        <span class="cap"><span data-l="fi">Makuuhuone</span><span data-l="en">Bedroom</span></span>
+      </div>
+      <div class="shot">
+        <span class="tag"><span data-l="fi">Kuva 06</span><span data-l="en">Shot 06</span></span>
+        <span class="cap"><span data-l="fi">Sauna ja löylyhuone</span><span data-l="en">Sauna interior</span></span>
+      </div>
+      <div class="shot">
+        <span class="tag"><span data-l="fi">Kuva 07</span><span data-l="en">Shot 07</span></span>
+        <span class="cap"><span data-l="fi">Laituri ja vene</span><span data-l="en">Pier and boat</span></span>
+      </div>
+      <div class="shot">
+        <span class="tag"><span data-l="fi">Kuva 08</span><span data-l="en">Shot 08</span></span>
+        <span class="cap"><span data-l="fi">Talvikuva, avanto</span><span data-l="en">Winter, the ice hole</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 HINNAT ============ -->
+<section class="section alt" id="hinnat">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">04</span>
+      <h2><span data-l="fi">Hinnat</span><span data-l="en">Rates</span></h2>
+      <p>
+        <span data-l="fi">Kaikki hinnat ovat vielä täydentämättä. Merkitse myös alv-käsittely ja mahdollinen vuokraustoiminnan verokohtelu.</span>
+        <span data-l="en">All prices are still to be filled in. Note VAT handling and the tax treatment of the rental activity as well.</span>
+      </p>
+    </div>
+
+    <table class="rates">
+      <thead>
+        <tr>
+          <th><span data-l="fi">Kausi</span><span data-l="en">Season</span></th>
+          <th><span data-l="fi">Ajankohta</span><span data-l="en">Dates</span></th>
+          <th><span data-l="fi">Min. vuokra-aika</span><span data-l="en">Min. stay</span></th>
+          <th><span data-l="fi">Hinta / vko</span><span data-l="en">Price / week</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-th="Kausi" class="season"><span data-l="fi">Kesä</span><span data-l="en">Summer</span></td>
+          <td data-th="Ajankohta"><span class="ph"><span data-l="fi">kesä–elokuu</span><span data-l="en">June–August</span></span></td>
+          <td data-th="Min."><span class="ph">7 <span data-l="fi">vrk</span><span data-l="en">nights</span></span></td>
+          <td data-th="Hinta"><span class="ph">— €</span></td>
+        </tr>
+        <tr>
+          <td data-th="Kausi" class="season"><span data-l="fi">Ruska</span><span data-l="en">Autumn</span></td>
+          <td data-th="Ajankohta"><span class="ph"><span data-l="fi">syys–lokakuu</span><span data-l="en">September–October</span></span></td>
+          <td data-th="Min."><span class="ph">3 <span data-l="fi">vrk</span><span data-l="en">nights</span></span></td>
+          <td data-th="Hinta"><span class="ph">— €</span></td>
+        </tr>
+        <tr>
+          <td data-th="Kausi" class="season"><span data-l="fi">Talvi</span><span data-l="en">Winter</span></td>
+          <td data-th="Ajankohta"><span class="ph"><span data-l="fi">marras–maaliskuu</span><span data-l="en">November–March</span></span></td>
+          <td data-th="Min."><span class="ph">3 <span data-l="fi">vrk</span><span data-l="en">nights</span></span></td>
+          <td data-th="Hinta"><span class="ph">— €</span></td>
+        </tr>
+        <tr>
+          <td data-th="Kausi" class="season"><span data-l="fi">Juhlapyhät</span><span data-l="en">Holidays</span></td>
+          <td data-th="Ajankohta"><span class="ph"><span data-l="fi">joulu, uusivuosi, pääsiäinen, juhannus</span><span data-l="en">Christmas, New Year, Easter, Midsummer</span></span></td>
+          <td data-th="Min."><span class="ph">5 <span data-l="fi">vrk</span><span data-l="en">nights</span></span></td>
+          <td data-th="Hinta"><span class="ph">— €</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="note">
+      <span data-l="fi">Lisämaksut: liinavaatteet <span class="ph">— €</span> / hlö, loppusiivous <span class="ph">— €</span>, perämoottori <span class="ph">— €</span> / vrk. Varausmaksu <span class="ph">— %</span> maksetaan varauksen yhteydessä, loppuosa <span class="ph">— vrk</span> ennen saapumista.</span>
+      <span data-l="en">Extras: linen <span class="ph">— €</span> per person, final cleaning <span class="ph">— €</span>, outboard motor <span class="ph">— €</span> per day. A <span class="ph">— %</span> deposit is due on booking, the balance <span class="ph">— days</span> before arrival.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ 05 YMPÄRISTÖ ============ -->
+<section class="section" id="ymparisto">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">05</span>
+      <h2><span data-l="fi">Ympäristö</span><span data-l="en">The area</span></h2>
+    </div>
+
+    <p class="lede">
+      <span data-l="fi">Oravi on pieni kylä Savonlinnan pohjoispuolella, Haukiveden ja Joutenveden välisen kapeikon rannalla. Se on yksi Saimaan saaristoluonnon parhaista tukikohdista: kansallispuisto alkaa käytännössä laiturin päästä.</span>
+      <span data-l="en">Oravi is a small village north of Savonlinna, on the narrows between Haukivesi and Joutenvesi. It is one of the best bases for the Saimaa archipelago: the national park effectively begins at the end of the pier.</span>
+    </p>
+
+    <div class="grid-3">
+      <div class="cell">
+        <h3><span data-l="fi">Linnansaaren kansallispuisto</span><span data-l="en">Linnansaari National Park</span></h3>
+        <p>
+          <span data-l="fi">Saaristoa, retkeilyreittejä ja telttapaikkoja. Kylästä lähtee vesibussi- ja vuokravenepalveluita puiston saariin.</span>
+          <span data-l="en">Islands, hiking trails and camping spots. Boat shuttles and rentals leave the village for the park's islands.</span>
+        </p>
+      </div>
+      <div class="cell">
+        <h3><span data-l="fi">Saimaannorppa</span><span data-l="en">Saimaa ringed seal</span></h3>
+        <p>
+          <span data-l="fi">Norppa elää näillä vesillä. Norppaa katsotaan etäältä, ja pesimäaikaan liikkumista rajoitetaan — noudata paikallisia ohjeita.</span>
+          <span data-l="en">The seal lives in these waters. Watch from a distance; movement is restricted during the breeding season — follow local guidance.</span>
+        </p>
+      </div>
+      <div class="cell">
+        <h3><span data-l="fi">Savonlinna</span><span data-l="en">Savonlinna</span></h3>
+        <p>
+          <span data-l="fi">Olavinlinna, oopperajuhlat ja palvelut <span class="ph">n. 50 km</span> päässä. Lähin kauppa <span class="ph">— km</span>.</span>
+          <span data-l="en">Olavinlinna castle, the opera festival and services <span class="ph">approx. 50 km</span> away. Nearest shop <span class="ph">— km</span>.</span>
+        </p>
+      </div>
+      <div class="cell">
+        <h3><span data-l="fi">Kesällä</span><span data-l="en">In summer</span></h3>
+        <p>
+          <span data-l="fi">Melontaa, kalastusta, saaristoreittejä ja pitkiä iltoja laiturilla.</span>
+          <span data-l="en">Paddling, fishing, archipelago routes and long evenings on the pier.</span>
+        </p>
+      </div>
+      <div class="cell">
+        <h3><span data-l="fi">Talvella</span><span data-l="en">In winter</span></h3>
+        <p>
+          <span data-l="fi">Hiihtoa, retkiluistelua ja pilkkimistä. Tarkista aina jään kantavuus itse.</span>
+          <span data-l="en">Skiing, tour skating and ice fishing. Always check the ice yourself.</span>
+        </p>
+      </div>
+      <div class="cell">
+        <h3><span data-l="fi">Perille</span><span data-l="en">Getting here</span></h3>
+        <p>
+          <span data-l="fi">Autolla <span class="ph">Helsingistä n. 4 h</span>. Lähin juna-asema <span class="ph">Savonlinna</span>. Tarkka osoite ja ajo-ohje varausvahvistuksessa.</span>
+          <span data-l="en">By car, <span class="ph">approx. 4 h from Helsinki</span>. Nearest railway station <span class="ph">Savonlinna</span>. Exact address and directions come with the booking confirmation.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 VARAUS ============ -->
+<section class="section alt" id="varaus">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">06</span>
+      <h2><span data-l="fi">Varauskysely</span><span data-l="en">Booking enquiry</span></h2>
+      <p>
+        <span data-l="fi">Lomake avaa sähköpostiohjelman valmiiksi täytetyllä viestillä. Vastaamme yleensä vuorokauden sisällä.</span>
+        <span data-l="en">The form opens your mail client with a pre-filled message. We normally reply within a day.</span>
+      </p>
+    </div>
+
+    <form class="form" id="enquiry">
+      <div class="field">
+        <label for="f-name"><span data-l="fi">Nimi</span><span data-l="en">Name</span></label>
+        <input id="f-name" name="name" type="text" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="f-email"><span data-l="fi">Sähköposti</span><span data-l="en">Email</span></label>
+        <input id="f-email" name="email" type="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="f-phone"><span data-l="fi">Puhelin</span><span data-l="en">Phone</span></label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="f-guests"><span data-l="fi">Henkilömäärä</span><span data-l="en">Guests</span></label>
+        <input id="f-guests" name="guests" type="number" min="1" max="12" value="2">
+      </div>
+      <div class="field">
+        <label for="f-in"><span data-l="fi">Saapuminen</span><span data-l="en">Arrival</span></label>
+        <input id="f-in" name="arrival" type="date" required>
+      </div>
+      <div class="field">
+        <label for="f-out"><span data-l="fi">Lähtö</span><span data-l="en">Departure</span></label>
+        <input id="f-out" name="departure" type="date" required>
+      </div>
+      <div class="field full">
+        <label for="f-msg"><span data-l="fi">Viesti</span><span data-l="en">Message</span></label>
+        <textarea id="f-msg" name="message" data-ph-fi="Kerro toiveistanne: sauna, vene, liinavaatteet, lemmikit…" data-ph-en="Tell us what you need: sauna, boat, linen, pets…"></textarea>
+      </div>
+      <div class="field full">
+        <button class="btn" type="submit">
+          <span data-l="fi">Lähetä kysely</span><span data-l="en">Send enquiry</span>
+        </button>
+      </div>
+    </form>
+
+    <p class="note">
+      <span data-l="fi">Tai suoraan: <a href="mailto:varaukset@example.com" id="mail-link" class="ph">varaukset@example.com</a> · <span class="ph">+358 XX XXX XXXX</span></span>
+      <span data-l="en">Or directly: <a href="mailto:varaukset@example.com" class="ph">varaukset@example.com</a> · <span class="ph">+358 XX XXX XXXX</span></span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ 07 UKK ============ -->
+<section class="section" id="ukk">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">07</span>
+      <h2><span data-l="fi">Usein kysyttyä</span><span data-l="en">Frequently asked</span></h2>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary><span data-l="fi">Mihin aikaan mökille pääsee?</span><span data-l="en">What are the check-in times?</span></summary>
+        <div class="answer">
+          <span data-l="fi">Saapuminen <span class="ph">klo 16</span> alkaen ja lähtö <span class="ph">klo 12</span> mennessä. Muista ajoista voi sopia erikseen.</span>
+          <span data-l="en">Arrival from <span class="ph">16:00</span> and departure by <span class="ph">12:00</span>. Other times can be agreed separately.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-l="fi">Sisältyvätkö liinavaatteet hintaan?</span><span data-l="en">Is linen included?</span></summary>
+        <div class="answer">
+          <span data-l="fi"><span class="ph">Ei sisälly</span> — liinavaatteet ja pyyhkeet saa lisämaksusta, tai omat voi ottaa mukaan.</span>
+          <span data-l="en"><span class="ph">Not included</span> — linen and towels are available for a fee, or you can bring your own.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-l="fi">Voiko lemmikin ottaa mukaan?</span><span data-l="en">Can we bring a pet?</span></summary>
+        <div class="answer">
+          <span data-l="fi"><span class="ph">Täydennä käytäntö tähän.</span> Kerro myös mahdollinen lisämaksu ja rajoitukset.</span>
+          <span data-l="en"><span class="ph">Fill in the policy here.</span> Mention any extra fee and restrictions.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-l="fi">Miten peruutus toimii?</span><span data-l="en">How do cancellations work?</span></summary>
+        <div class="answer">
+          <span data-l="fi"><span class="ph">Täydennä peruutusehdot.</span> Kerro selkeästi määräajat ja palautettavat osuudet — tämä on yleisin riitatilanteiden aihe.</span>
+          <span data-l="en"><span class="ph">Fill in the cancellation terms.</span> State the deadlines and refundable shares clearly — this is the most common source of disputes.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-l="fi">Onko mökillä nettiyhteys?</span><span data-l="en">Is there internet?</span></summary>
+        <div class="answer">
+          <span data-l="fi"><span class="ph">Täydennä.</span> Kerro rehellisesti myös kuuluvuus — etätyötä suunnitteleva vieras kysyy tätä ensimmäisenä.</span>
+          <span data-l="en"><span class="ph">Fill in.</span> Be honest about mobile coverage too — guests planning to work remotely ask this first.</span>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="label"><span data-l="fi">Yhteys</span><span data-l="en">Contact</span></div>
+        <p><span class="ph">Nimi / yritys</span><br>
+           <a href="mailto:varaukset@example.com" class="ph">varaukset@example.com</a><br>
+           <span class="ph">+358 XX XXX XXXX</span></p>
+      </div>
+      <div>
+        <div class="label"><span data-l="fi">Sijainti</span><span data-l="en">Location</span></div>
+        <p><span data-l="fi">Oravi, Savonlinna</span><span data-l="en">Oravi, Savonlinna, Finland</span><br>
+           <span data-l="fi">Tarkka osoite varausvahvistuksessa</span><span data-l="en">Exact address with the booking confirmation</span></p>
+      </div>
+      <div>
+        <div class="label"><span data-l="fi">Ehdot</span><span data-l="en">Terms</span></div>
+        <p><span class="ph"><span data-l="fi">Vuokrausehdot — lisää linkki</span><span data-l="en">Rental terms — add a link</span></span><br>
+           <span class="ph"><span data-l="fi">Tietosuojaseloste — lisää linkki</span><span data-l="en">Privacy policy — add a link</span></span></p>
+      </div>
+    </div>
+    <p class="fine">
+      <span data-l="fi">Loma Oravi · Saimaa Lakeside. Korostetut kohdat ovat vielä täydentämättä.</span>
+      <span data-l="en">Loma Oravi · Saimaa Lakeside. Highlighted items are still to be filled in.</span>
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  function applyLang(lang) {
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
+    });
+    document.querySelectorAll('[data-ph-fi]').forEach(function (el) {
+      el.placeholder = lang === 'en' ? el.dataset.phEn : el.dataset.phFi;
+    });
+  }
+
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.dataset.setLang;
+      try { localStorage.setItem('loma-oravi-lang', lang); } catch (e) {}
+      applyLang(lang);
+    });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem('loma-oravi-lang'); } catch (e) {}
+  var browserIsFinnish = (navigator.language || 'fi').toLowerCase().indexOf('fi') === 0;
+  applyLang(saved === 'fi' || saved === 'en' ? saved : (browserIsFinnish ? 'fi' : 'en'));
+
+  // Varauskysely -> mailto. Vaihda tämä lomakepalveluun (Formspree / Netlify Forms)
+  // jos haluat viestit ilman vieraan omaa sähköpostiohjelmaa.
+  var RECIPIENT = 'varaukset@example.com'; // TODO: oikea osoite
+  var form = document.getElementById('enquiry');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = new FormData(form);
+    var fi = root.getAttribute('data-lang') === 'fi';
+    var v = function (k) { return (d.get(k) || '').toString().trim() || '–'; };
+
+    var subject = (fi ? 'Varauskysely: ' : 'Booking enquiry: ') + v('arrival') + ' – ' + v('departure');
+    var body = [
+      (fi ? 'Nimi: '          : 'Name: ')      + v('name'),
+      (fi ? 'Sähköposti: '    : 'Email: ')     + v('email'),
+      (fi ? 'Puhelin: '       : 'Phone: ')     + v('phone'),
+      (fi ? 'Henkilömäärä: '  : 'Guests: ')    + v('guests'),
+      (fi ? 'Saapuminen: '    : 'Arrival: ')   + v('arrival'),
+      (fi ? 'Lähtö: '         : 'Departure: ') + v('departure'),
+      '',
+      (fi ? 'Viesti:' : 'Message:'),
+      v('message')
+    ].join('\n');
+
+    window.location.href = 'mailto:' + RECIPIENT +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body='    + encodeURIComponent(body);
+  });
+})();
+</script>
+
+</body>
+</html>
